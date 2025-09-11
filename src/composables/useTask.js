@@ -23,8 +23,12 @@ const createItem = () => {
 };
 const addItem = (id, title) => {
   if (task[id]) {
-    task[id].listTitle = title;
-    task[id].items = [""];
+    task[id] = reactive({
+      id,
+      listTitle: title,
+      description: "",
+      items: [""],
+    });
   } else {
     task[id] = { id, listTitle: title };
   }
@@ -43,7 +47,7 @@ const deleteItem = (id) => {
 };
 const addNewListItem = (id, index, item) => {
   if (task[id].items[index]) {
-    task[id].items[index] = item;
+    task[id].items.splice(index, 1, item);
   } else {
     task[id].items[index] = "";
   }
@@ -63,6 +67,6 @@ export default function useTask() {
     deleteItem,
     addNewListItem,
     addNewItem,
-    deleteListItem
+    deleteListItem,
   };
 }
