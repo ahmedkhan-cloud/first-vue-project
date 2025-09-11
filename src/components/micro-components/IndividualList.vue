@@ -46,11 +46,14 @@ const handleDescSubmit = () => {
 const handleDeleteItem = (index) => {
   deleteListItem(idValue.value, index);
 };
+const deleteList = (idValue) => {
+  deleteItem(idValue);
+};
 </script>
 
 <template>
   <div
-    class="bg-[#121212] h-auto relative p-[10px] w-[280px] backdrop-blur-[5px] rounded-[13px]"
+    class="bg-[#121212] h-auto relative p-[10px] w-[280px] max-sm:w-full backdrop-blur-[5px] rounded-[13px]"
     :style="{ zIndex: props.zIndexValue }"
   >
     <div v-if="inputTitle">
@@ -79,10 +82,10 @@ const handleDeleteItem = (index) => {
         </div>
         <div
           v-if="settingOpen"
-          class="absolute bg-[#121212] text-[#bebebe] rounded-[13px] cursor-pointer z-[15] right-[-120px] px-[20px] py-[10px] white"
+          class="absolute bg-[#fff] text-[black] rounded-[7px] w-[240px] cursor-pointer z-[15] right-[-10px] top-[25px] px-[20px] py-[10px] white"
         >
           <ul>
-            <li @click="deleteItem(idValue)">Delete List</li>
+            <li @click="deleteList(idValue)">Delete List</li>
           </ul>
         </div>
         <DetailedTask
@@ -160,10 +163,10 @@ const handleDeleteItem = (index) => {
         </div>
         <div
           v-if="settingOpen"
-          class="absolute bg-[#121212] text-[#bebebe] rounded-[13px] cursor-pointer z-[15] right-[-120px] px-[20px] py-[10px] white"
+          class="absolute bg-[white] text-black rounded-[7px] w-[240px] cursor-pointer z-[15] right-[-10px] top-[25px] px-[20px] py-[10px] white"
         >
           <ul>
-            <li @click="deleteItem(idValue)">Delete List</li>
+            <li @click="deleteList(idValue)">Delete List</li>
           </ul>
         </div>
         <DetailedTask

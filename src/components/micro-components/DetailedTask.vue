@@ -57,11 +57,11 @@ const isOpen = ref(props.id);
       class="bg-black z-[999999] opacity-40 fixed top-0 left-0 w-full h-[100vh]"
     ></div>
     <section
-      class="w-[80%] flex gap-[0px] h-[80vh] overflow-scroll fixed top-[10vh] p-[70px] z-[9999999] cursor-pointer rounded-[35px] left-[10%] bg-[#121212]"
+      class="w-[80%] max-md:w-[90%] max-md:left-[5%] max-md:h-[90vh] max-md:top-[5vh] flex gap-[0px] h-[80vh] overflow-scroll fixed top-[10vh] p-[70px] max-md:p-[30px] z-[9999999] cursor-pointer rounded-[35px] left-[10%] bg-[#121212]"
     >
       <svg
         @click="handleEmitEvent"
-        class="fixed right-[calc(20vh+30px)] top-[calc(10%+30px)] opacity-40 hover:opacity-70 transition-all"
+        class="fixed max-md:right-[calc(5%+30px)] max-md:top-[calc(5vh+30px)] right-[calc(10%+30px)] top-[calc(10vh+30px)] opacity-40 hover:opacity-70 transition-all"
         xmlns="http://www.w3.org/2000/svg"
         height="35px"
         viewBox="0 -960 960 960"
@@ -72,7 +72,7 @@ const isOpen = ref(props.id);
           d="m291-240-51-51 189-189-189-189 51-51 189 189 189-189 51 51-189 189 189 189-51 51-189-189-189 189Z"
         />
       </svg>
-      <div class="w-[70%] border-r-[1px] pr-[30px] border-[#fefefe33]">
+      <div class="w-[70%] border-r-[1px] max-md:w-[90%] max-sm:w-full max-md:border-0 max-sm:pr-0 max-sm:pt-[20px] pr-[30px] border-[#fefefe33]">
         <form @submit.prevent="handleTitleSubmit" action="">
           <label for="" class="text-[#fefefe] opacity-70 italic">Title</label>
           <input
@@ -91,16 +91,16 @@ const isOpen = ref(props.id);
             type="text"
             v-model="desc"
             @focusout="handleDescSubmit"
-            class="resize-none mt-[4px] mb-[24px] w-[80%] h-[80px] transition-all focus:outline-[#00BDFE] focus:outline-[1px] text-[#ffffff66] bg-[#393d3d66] pl-[12px] py-[4px] rounded-[7px]"
+            class="resize-none mt-[4px] mb-[24px] w-[80%] max-md:w-[90%] h-[80px] transition-all focus:outline-[#00BDFE] focus:outline-[1px] text-[#ffffff66] bg-[#393d3d66] pl-[12px] py-[4px] rounded-[7px]"
             placeholder="enter description here"
             name=""
             id=""
           ></textarea>
         </form>
-        <label for="" class="text-[#fefefe] opacity-70 italic"
+        <label v-if="listItemsArray" for="" class="text-[#fefefe] opacity-70 italic"
           >List items</label
         >
-        <div class="flex mt-[4px] flex-wrap w-[80%] gap-[12px]">
+        <div class="flex mt-[4px] flex-wrap w-[80%] max-md:w-[100%] gap-[12px]">
           <form
             class="relative"
             v-for="(item, index) in listItemsArray"
@@ -112,7 +112,7 @@ const isOpen = ref(props.id);
               @focusin="atFocus = index"
               @focusout="atFocus = ''"
               placeholder="Enter a title or paste a link"
-              class="w-[240px] focus:h-[38px] h-[32px] transition-all focus:outline-[#00BDFE] focus:outline-[1px] text-[#ffffff66] bg-[#393d3d66] pl-[12px] py-[4px] rounded-[7px]"
+              class="w-[240px] max-sm:w-full focus:h-[38px] h-[32px] transition-all focus:outline-[#00BDFE] focus:outline-[1px] text-[#ffffff66] bg-[#393d3d66] pl-[12px] py-[4px] rounded-[7px]"
               v-model="listItemsArray[index]"
             />
             <svg

@@ -4,13 +4,10 @@ import useTask from "../composables/useTask";
 
 const { task, createItem } = useTask();
 
-
 const length = Object.keys(task).length + 5;
-
 const handleAddClick = () => {
   createItem();
 };
-
 </script>
 
 <template>
@@ -21,12 +18,12 @@ const handleAddClick = () => {
       :id="id"
       :title="value.listTitle"
       :desc="value.description"
-      :listItems = 'value.items'
-      :zIndexValue = "length--"
+      :listItems="value.items"
+      :zIndexValue="length--"
     />
     <div
       @click="handleAddClick"
-      class="cursor-pointer relative z-[1] flex gap-[8px] bg-[#ffffff66] cursor-pointer items-center pl-[20px] w-[280px] h-[50px] backdrop-blur-[5px] rounded-[13px]"
+      class="cursor-pointer max-sm:w-full relative z-[1] flex gap-[8px] bg-[#ffffff66] cursor-pointer items-center pl-[20px] w-[280px] h-[50px] backdrop-blur-[5px] rounded-[13px]"
     >
       <p class="text-[28px] leading-[18px] h-[24px]">+</p>
       <p class="text-[16px] font-semibold">Add another list</p>
