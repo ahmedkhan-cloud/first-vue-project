@@ -1,0 +1,143 @@
+===============================
+🧠 MONGOOSE CHEAT SHEET (Node.js + MongoDB)
+===============================
+
+📦 INSTALLATION
+-------------------------------
+npm install mongoose
+
+
+🔌 CONNECT TO MONGODB
+-------------------------------
+const mongoose = require('mongoose');
+mongoose.connect('mongodb://localhost:27017/your-db-name', {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+});
+
+
+📄 DEFINE SCHEMA & MODEL
+-------------------------------
+const userSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  age: Number,
+  email: { type: String, required: true, unique: true },
+}, { timestamps: true });
+
+const User = mongoose.model('User', userSchema);
+
+
+📝 CRUD OPERATIONS
+-------------------------------
+📥 Create:
+const user = new User({ name: 'John', age: 30, email: 'john@example.com' });
+await user.save();
+
+📤 Read:
+const users = await User.find();
+const oneUser = await User.findOne({ name: 'John' });
+
+🛠 Update:
+await User.updateOne({ name: 'John' }, { $set: { age: 31 } });
+
+❌ Delete:
+await User.deleteOne({ name: 'John' });
+
+
+📌 SCHEMA TYPES
+-------------------------------
+String, Number, Boolean, Date, Buffer, ObjectId, Array, Mixed
+
+📌 Example:
+email: { type: String, required: true, lowercase: true },
+tags: [String],
+createdAt: { type: Date, default: Date.now }
+
+
+🔍 QUERY METHODS
+-------------------------------
+.find(), .findOne(), .findById()
+.updateOne(), .updateMany(), .findByIdAndUpdate()
+.deleteOne(), .deleteMany(), .findByIdAndDelete()
+.countDocuments(), .sort(), .limit(), .skip()
+.select() // choose fields to return
+
+
+⚙️ VALIDATION OPTIONS
+-------------------------------
+required: true
+minlength, maxlength
+match: /pattern/
+enum: ['Option1', 'Option2']
+custom validator:
+validate: {
+  validator: v => v.length > 0,
+  message: 'Value must not be empty'
+}
+
+
+🔁 MIDDLEWARE (HOOKS)
+-------------------------------
+userSchema.pre('save', function(next) {
+  this.name = this.name.toUpperCase();
+  next();
+});
+
+
+📚 POPULATION (JOIN DATA)
+-------------------------------
+Post Schema:
+{
+  title: String,
+  author: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
+}
+
+Usage:
+Post.find().populate('author')
+
+
+🔧 INSTANCE METHODS
+-------------------------------
+userSchema.methods.sayHello = function() {
+  return `Hi, I’m ${this.name}`;
+};
+
+const user = await User.findById(id);
+user.sayHello();
+
+
+🔧 STATIC METHODS
+-------------------------------
+userSchema.statics.findByEmail = function(email) {
+  return this.findOne({ email });
+};
+
+const user = await User.findByEmail('john@example.com');
+
+
+🌀 VIRTUALS
+-------------------------------
+userSchema.virtual('fullName').get(function() {
+  return `${this.firstName} ${this.lastName}`;
+});
+
+
+🔐 TRANSACTIONS (MULTI-DOCUMENT)
+-------------------------------
+const session = await mongoose.startSession();
+session.startTransaction();
+try {
+  await User.create([{ name: 'Alice' }], { session });
+  await Post.create([{ title: 'Hello', author: userId }], { session });
+  await session.commitTransaction();
+} catch (e) {
+  await session.abortTransaction();
+}
+session.endSession();
+
+
+📤 EXPORT MODEL
+-------------------------------
+module.exports = mongoose.model('User', userSchema);
+
+===============================

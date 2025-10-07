@@ -1,0 +1,42 @@
+<script setup>
+import { useForm, useField } from 'vee-validate'
+import * as yup from 'yup'
+
+// Define validation schema with Yup
+const schema = yup.object({
+  email: yup.string().required('Email is required').email('Invalid email'),
+  password: yup.string().required('Password is required').min(6, 'Must be at least 6 characters')
+})
+
+// Set up the form with schema
+const { handleSubmit, errors } = useForm({
+  validationSchema: schema
+})
+
+// Register fields
+const { value: email } = useField('email')
+const { value: password } = useField('password')
+
+// Form submit handler
+const onSubmit = handleSubmit(values => {
+  console.log('Form submitted:', values)
+})
+</script>
+
+<template>
+  <form @submit.prevent="onSubmit">
+    <div>
+      <label>Email:</label>
+      <input v-model="email" type="email" />
+      <span>{{ errors.email }}</span>
+    </div>
+
+    <div>
+      <label>Password:</label>
+      <input v-model="password" type="password" />
+      <span>{{ errors.password }}</span>
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+</template>
